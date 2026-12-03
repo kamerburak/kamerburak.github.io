@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamer Burak Isci Portfolio</title>
+<style>
+:root{--bg:#070a1a;--card:#10152e;--text:#edf0ff;--muted:#a0a8cc;--accent:#5ee6c5;--neuro:#b48cff;--space:#6fb7ff;--line:#272f57}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 15% 0,#2a1a5588,transparent 55%),radial-gradient(ellipse at 90% 40%,#0d3a6666,transparent 50%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+header{position:relative;height:90vh;display:grid;place-items:center;text-align:center;padding:16px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+header div{position:relative}h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.1}
+header p{color:var(--muted);margin:12px 0 24px}
+a{color:var(--accent)}nav a,.btn{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:8px 16px;margin:4px;text-decoration:none;background:#10152eaa}
+section{max-width:900px;margin:auto;padding:64px 16px}h2{margin-bottom:24px;font-size:1.8rem}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .15s,border-color .2s}
+.card:hover{border-color:var(--accent)}.card h3{margin-bottom:8px}.card p{color:var(--muted)}
+.tags span{display:inline-block;font:12px ui-monospace,monospace;color:var(--accent);margin:12px 10px 0 0}
+img{width:100%;border-radius:10px;margin-bottom:12px}summary{cursor:pointer;margin-top:12px;color:var(--accent)}details p{margin-top:8px}
+ h1{background:linear-gradient(90deg,var(--neuro),var(--space),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{color:var(--space)}.card{border-top:3px solid var(--neuro)}.card:nth-child(3n+2){border-top-color:var(--accent)}.card:nth-child(3n){border-top-color:var(--space)}
+footer{text-align:center;padding:48px 16px;color:var(--muted);border-top:1px solid var(--line)}
+</style></head><body>
+<header><canvas id="c" aria-hidden="true"></canvas><div>
+<h1>Kamer Burak Isci</h1><p>From neuroscience to engineering · HTWG Konstanz</p>
+<nav><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#path">My path</a><a href="#contact">Contact</a></nav></div></header>
+<section id="projects"><h2>Projects</h2><div class="grid" id="list"></div></section>
+<section id="about"><h2>About</h2><p>I study Sustainable Engineering and Future Technologies. Before that I studied molecular biology and neuroscience and worked in laboratories. I like building hardware: PCBs, soldering, microcontrollers and 3D printing. I am especially interested in space and life support systems.</p></section>
+<section id="skills"><h2>Skills</h2><div class="grid">
+<div class="card"><h3>Hardware</h3><p>KiCad, SMD soldering, microcontrollers, 3D printing, Fusion 360, AutoCAD</p></div>
+<div class="card"><h3>Software</h3><p>C, MATLAB/Simulink (learning), Python (beginner), STM32CubeIDE, CCStudio, Arduino, VS Code, Git</p></div>
+<div class="card"><h3>Laboratory</h3><p>GLP/GMP, cytotoxicity testing, microbiology, microscopy, cell culture</p></div>
+<div class="card"><h3>Languages</h3><p>Turkish (native), English (B2), German (B2), Japanese (A1)</p></div>
+</div></section>
+<section id="path"><h2>My path</h2><div class="grid">
+<div class="card"><h3>Engineering</h3><p>Since 2025: B.Sc. Sustainable Engineering and Future Technologies, HTWG Konstanz</p></div>
+<div class="card"><h3>Laboratory work</h3><p>2023–2025: Zwisler Laboratorium, Konstanz<br>2020–2022: SARS-CoV-2 lab, Lifecodexx, Konstanz</p></div>
+<div class="card"><h3>Research and studies</h3><p>2018–2019: stem cell research, FAU Erlangen-Nürnberg<br>M.Sc. Neuroscience and B.Sc. Molecular Biology and Genetics, Izmir</p></div>
+</div></section>
+<footer id="contact"><a href="mailto:kamerburak@gmail.com">kamerburak@gmail.com</a> · <a href="https://github.com/kamerburak">GitHub</a></footer>
+<script>
+// EDIT HERE: add, remove or change projects. Keep the commas between them.
+// Optional: link:"https://..."  image:"photo.jpg" (upload it next to index.html)
+// details:["first paragraph","second paragraph"]
+const projects=[
+ {title:"Kolibrium",text:"A very small Bluetooth game controller with joystick, gyroscope, screen and a custom PCB. A team project with two classmates, still in progress.",tags:["KiCad","SMD","Embedded C","3D printing"],link:"",image:"",
+  details:["Hardware: a board of about 7 cm, designed in KiCad, then ordered and assembled with SMD soldering.","Current stage: programming the controller and 3D printing its case.","My part: [describe what you did yourself]","A problem we solved: [describe it]"]},
+ {title:"ROAM",text:"Navigational mapping in an ASCII terminal, written in C.",tags:["C","Git"],link:"",image:""},
+ {title:"Filament recycler",text:"First-semester project in a team of three on recycling 3D-printing filament.",tags:["Sustainability","3D printing"],link:"",image:""},
+ {title:"Orange Blue",text:"Contributing to the solar-powered catamaran project at HTWG Konstanz.",tags:["Solar","Team project"],link:"",image:""}
+];
+for(const p of projects){
+ const d=document.createElement("article");d.className="card";
+ d.innerHTML=`${p.image?`<img src="${p.image}" alt="${p.title}">`:""}<h3>${p.title}</h3><p>${p.text}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>${p.details?`<details><summary>More details</summary>${p.details.map(t=>`<p>${t}</p>`).join("")}</details>`:""}${p.link?`<a href="${p.link}">View project</a>`:""}`;
+ d.onpointermove=e=>{if(e.pointerType!=="mouse")return;const r=d.getBoundingClientRect();d.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg)`};
+ d.onpointerleave=()=>d.style.transform="";
+ document.getElementById("list").append(d);
+}
+// Rotating 3D wave grid
+const c=document.getElementById("c"),x=c.getContext("2d"),still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(t){
+ const w=c.width=c.clientWidth,h=c.height=c.clientHeight,a=t/12000,s=Math.min(w,900)/22;
+ for(let i=-14;i<=14;i++)for(let j=-14;j<=14;j++){
+  const X=i*Math.cos(a)-j*Math.sin(a),Z=i*Math.sin(a)+j*Math.cos(a),Y=Math.sin(Math.hypot(i,j)*.6-t/900),k=24/(34+Z);
+  x.fillStyle=["#b48cff","#6fb7ff","#5ee6c5"][Math.abs(i+j)%3];x.globalAlpha=Math.max(.35,k);x.fillRect(w/2+X*s*k*1.4,h*.62+(Y+6)*s*k*.8,3.4*k,3.4*k);
+ }
+ if(!still)requestAnimationFrame(draw);
+}
+draw(0);
+</script></body></html>
